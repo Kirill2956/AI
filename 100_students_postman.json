@@ -1,0 +1,276 @@
+{
+	"info": {
+		"_postman_id": "student-prediction-api",
+		"name": "Student Performance Prediction API",
+		"description": "REST API для предсказания успеваемости студентов с использованием модели CatBoost",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Prediction",
+			"item": [
+				{
+					"name": "Simple Prediction",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"school\": \"GP\",\n  \"sex\": \"F\",\n  \"age\": 18,\n  \"address\": \"U\",\n  \"famsize\": \"LE3\",\n  \"pstatus\": \"T\",\n  \"medu\": 4,\n  \"fedu\": 4,\n  \"mjob\": \"at_home\",\n  \"fjob\": \"teacher\",\n  \"reason\": \"course\",\n  \"guardian\": \"mother\",\n  \"traveltime\": 2,\n  \"studytime\": 2,\n  \"failures\": 0,\n  \"schoolsup\": \"yes\",\n  \"famsup\": \"no\",\n  \"paid\": \"no\",\n  \"activities\": \"no\",\n  \"nursery\": \"yes\",\n  \"higher\": \"yes\",\n  \"internet\": \"yes\",\n  \"romantic\": \"no\",\n  \"famrel\": 4,\n  \"freetime\": 3,\n  \"goout\": 4,\n  \"dalc\": 1,\n  \"walc\": 1,\n  \"health\": 5,\n  \"absences\": 4,\n  \"g1\": 14,\n  \"g2\": 14\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/predict",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"predict"
+							]
+						},
+						"description": "Получение предсказания успеваемости студента на основе его характеристик"
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Students",
+			"item": [
+				{
+					"name": "Create Student with Prediction",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"school\": \"MS\",\n  \"sex\": \"M\",\n  \"age\": 17,\n  \"address\": \"R\",\n  \"famsize\": \"GT3\",\n  \"pstatus\": \"A\",\n  \"medu\": 2,\n  \"fedu\": 2,\n  \"mjob\": \"services\",\n  \"fjob\": \"other\",\n  \"reason\": \"home\",\n  \"guardian\": \"father\",\n  \"traveltime\": 1,\n  \"studytime\": 3,\n  \"failures\": 1,\n  \"schoolsup\": \"no\",\n  \"famsup\": \"yes\",\n  \"paid\": \"yes\",\n  \"activities\": \"yes\",\n  \"nursery\": \"no\",\n  \"higher\": \"yes\",\n  \"internet\": \"no\",\n  \"romantic\": \"yes\",\n  \"famrel\": 3,\n  \"freetime\": 2,\n  \"goout\": 3,\n  \"dalc\": 2,\n  \"walc\": 3,\n  \"health\": 3,\n  \"absences\": 6,\n  \"g1\": 11,\n  \"g2\": 10\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/students?studentId=ST001",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"students"
+							],
+							"query": [
+								{
+									"key": "studentId",
+									"value": "ST001"
+								}
+							]
+						},
+						"description": "Создание нового студента с автоматическим получением предсказания"
+					},
+					"response": []
+				},
+				{
+					"name": "Get All Students",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/students",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"students"
+							]
+						},
+						"description": "Получение списка всех студентов в системе"
+					},
+					"response": []
+				},
+				{
+					"name": "Get Student by ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/students/1",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"students",
+								"1"
+							]
+						},
+						"description": "Получение информации о конкретном студенте по ID"
+					},
+					"response": []
+				},
+				{
+					"name": "Get Student Predictions",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/students/1/predictions",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"students",
+								"1",
+								"predictions"
+							]
+						},
+						"description": "Получение всех предсказаний для конкретного студента"
+					},
+					"response": []
+				},
+				{
+					"name": "Delete Student",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/students/1",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"students",
+								"1"
+							]
+						},
+						"description": "Удаление студента из системы"
+					},
+					"response": []
+				},
+				{
+					"name": "Cleanup Duplicates",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/students/cleanup/duplicates",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"students",
+								"cleanup",
+								"duplicates"
+							]
+						},
+						"description": "Очистка дублирующихся записей студентов"
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Test Cases",
+			"item": [
+				{
+					"name": "High Performance Student",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"school\": \"GP\",\n  \"sex\": \"F\",\n  \"age\": 18,\n  \"address\": \"U\",\n  \"famsize\": \"LE3\",\n  \"pstatus\": \"T\",\n  \"medu\": 4,\n  \"fedu\": 4,\n  \"mjob\": \"teacher\",\n  \"fjob\": \"teacher\",\n  \"reason\": \"course\",\n  \"guardian\": \"mother\",\n  \"traveltime\": 1,\n  \"studytime\": 4,\n  \"failures\": 0,\n  \"schoolsup\": \"yes\",\n  \"famsup\": \"yes\",\n  \"paid\": \"yes\",\n  \"activities\": \"yes\",\n  \"nursery\": \"yes\",\n  \"higher\": \"yes\",\n  \"internet\": \"yes\",\n  \"romantic\": \"no\",\n  \"famrel\": 5,\n  \"freetime\": 2,\n  \"goout\": 2,\n  \"dalc\": 1,\n  \"walc\": 1,\n  \"health\": 5,\n  \"absences\": 0,\n  \"g1\": 18,\n  \"g2\": 19\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/predict",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"predict"
+							]
+						},
+						"description": "Тест для студента с высокими показателями (ожидается высокая вероятность успеха)"
+					},
+					"response": []
+				},
+				{
+					"name": "Low Performance Student",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"school\": \"MS\",\n  \"sex\": \"M\",\n  \"age\": 16,\n  \"address\": \"R\",\n  \"famsize\": \"GT3\",\n  \"pstatus\": \"A\",\n  \"medu\": 0,\n  \"fedu\": 0,\n  \"mjob\": \"other\",\n  \"fjob\": \"other\",\n  \"reason\": \"home\",\n  \"guardian\": \"other\",\n  \"traveltime\": 4,\n  \"studytime\": 1,\n  \"failures\": 3,\n  \"schoolsup\": \"no\",\n  \"famsup\": \"no\",\n  \"paid\": \"no\",\n  \"activities\": \"no\",\n  \"nursery\": \"no\",\n  \"higher\": \"no\",\n  \"internet\": \"no\",\n  \"romantic\": \"yes\",\n  \"famrel\": 1,\n  \"freetime\": 5,\n  \"goout\": 5,\n  \"dalc\": 5,\n  \"walc\": 5,\n  \"health\": 1,\n  \"absences\": 20,\n  \"g1\": 5,\n  \"g2\": 4\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/predict",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"predict"
+							]
+						},
+						"description": "Тест для студента с низкими показателями (ожидается низкая вероятность успеха)"
+					},
+					"response": []
+				},
+				{
+					"name": "Average Student",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"school\": \"GP\",\n  \"sex\": \"M\",\n  \"age\": 17,\n  \"address\": \"U\",\n  \"famsize\": \"LE3\",\n  \"pstatus\": \"T\",\n  \"medu\": 2,\n  \"fedu\": 2,\n  \"mjob\": \"services\",\n  \"fjob\": \"services\",\n  \"reason\": \"course\",\n  \"guardian\": \"father\",\n  \"traveltime\": 2,\n  \"studytime\": 2,\n  \"failures\": 1,\n  \"schoolsup\": \"no\",\n  \"famsup\": \"yes\",\n  \"paid\": \"no\",\n  \"activities\": \"yes\",\n  \"nursery\": \"yes\",\n  \"higher\": \"yes\",\n  \"internet\": \"yes\",\n  \"romantic\": \"no\",\n  \"famrel\": 3,\n  \"freetime\": 3,\n  \"goout\": 3,\n  \"dalc\": 2,\n  \"walc\": 2,\n  \"health\": 3,\n  \"absences\": 8,\n  \"g1\": 12,\n  \"g2\": 11\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/predict",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"predict"
+							]
+						},
+						"description": "Тест для студента со средними показателями (ожидается средняя вероятность успеха)"
+					},
+					"response": []
+				}
+			]
+		}
+	],
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "http://localhost:8080",
+			"type": "string"
+		}
+	]
+}
+
